@@ -13,6 +13,22 @@ vim_session:
 
 ######################################################################
 
+Sources += $(wildcard *.R)
+
+autopipeR = defined
+
+rcHist.Rout: rcHist.R slow/IBM_for_v1_pars.rda
+
+
+######################################################################
+
+## Cribbed files
+
+slowtarget/%: ../epiExplore/slow/%
+	$(copy)
+
+######################################################################
+
 ### Makestuff
 
 Sources += Makefile
@@ -31,7 +47,8 @@ makestuff:
 
 -include makestuff/os.mk
 
-## -include makestuff/pipeR.mk
+-include makestuff/pipeR.mk
+-include makestuff/slowtarget.mk
 
 -include makestuff/git.mk
 -include makestuff/visual.mk
