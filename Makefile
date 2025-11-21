@@ -19,12 +19,13 @@ autopipeR = defined
 
 rcHist.Rout: rcHist.R slow/IBM_for_v1_pars.rda
 
-
 ######################################################################
 
 ## Cribbed files
 
-slowtarget/%: ../epiExplore/slow/%
+Sources += $(wildcard slow/*)
+
+slowtarget/%: ../../epiExplore/slow/%
 	$(copy)
 
 ######################################################################
